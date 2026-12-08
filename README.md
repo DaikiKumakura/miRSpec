@@ -2,6 +2,8 @@
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/DaikiKumakura/miRSpec/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/DaikiKumakura/miRSpec/actions/workflows/R-CMD-check.yaml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24988929.svg)](https://doi.org/10.5281/zenodo.24988929)
+[![r-universe](https://daikikumakura.r-universe.dev/badges/miRSpec)](https://daikikumakura.r-universe.dev/miRSpec)
 <!-- badges: end -->
 
 **Which comparator group does your diagnostic test fail on?**
