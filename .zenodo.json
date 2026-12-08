@@ -1,0 +1,8 @@
+{
+  "title": "miRSpec: Comparator-Group Specificity Audits for Diagnostic Biomarker Panels",
+  "upload_type": "software",
+  "description": "R package that audits diagnostic scores against every comparator group separately, calibrates thresholds bounding the false-positive rate in all groups simultaneously, and plans the comparator sample sizes required.",
+  "creators": [{"name": "Kumakura, Daiki"}],
+  "license": "MIT",
+  "keywords": ["R", "biomarker", "diagnostic accuracy", "specificity", "microRNA", "Neyman-Pearson"]
+}
