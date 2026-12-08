@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use miRSpec, please cite it as below."
+title: "miRSpec: Comparator-Group Specificity Audits for Diagnostic Biomarker Panels"
+type: software
+authors:
+  - family-names: Kumakura
+    given-names: Daiki
+license: MIT
+repository-code: "https://github.com/DaikiKumakura/miRSpec"
+version: 0.1.0

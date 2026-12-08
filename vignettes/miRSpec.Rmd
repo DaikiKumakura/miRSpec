@@ -1,0 +1,126 @@
+---
+title: "Auditing a diagnostic score against every comparator group"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Auditing a diagnostic score against every comparator group}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6, fig.height = 3.5)
+```
+
+A blood test for one cancer is rarely confronted only with healthy people.
+In the clinic it meets benign conditions of the same organ, other cancers and
+inflammatory disease. A single "specificity" computed on pooled controls can
+look excellent while one of these groups is falsely called positive far more
+often. miRSpec reports every comparator group separately.
+
+```{r}
+library(miRSpec)
+```
+
+## 1. A cohort where one comparator shares the signal
+
+`simulate_cohort()` creates a target group (`cancer`) and three comparator
+groups. Five features are raised in the cancer group **and** in the `benign`
+group; five others are raised only in cancer.
+
+```{r}
+train <- simulate_cohort(seed = 1)
+calibration <- simulate_cohort(seed = 2)
+test <- simulate_cohort(seed = 3)
+table(train$group)
+```
+
+## 2. Any model, audited per group
+
+The audit only needs scores, so it works with any model. Here we fit the
+usual pooled panel, which ranks features by the difference between cancer and
+all controls together.
+
+```{r}
+pooled <- fit_panel(train$expression, train$group, target = "cancer",
+                    method = "pooled", max_features = 5)
+scores <- score_panel(pooled, test$expression)
+audit_specificity(scores, test$group, target = "cancer")
+```
+
+The AUROC against `benign` is far lower than against the other groups: the
+pooled panel picked features that the benign group shares.
+
+## 3. A threshold that holds in every comparator group
+
+`calibrate_threshold()` uses independent comparator samples to choose a
+threshold so that, with 95% confidence, the false-positive rate is at most 5%
+in **each** group at once.
+
+```{r}
+neg <- calibration$group != "cancer"
+cal_scores <- score_panel(pooled, calibration$expression)[neg]
+threshold <- calibrate_threshold(cal_scores, calibration$group[neg], max_fpr = 0.05)
+threshold
+```
+
+Auditing the test set at that threshold shows the price paid for the
+benign group: sensitivity collapses because the threshold must sit above the
+benign scores.
+
+```{r}
+audit <- audit_specificity(scores, test$group, "cancer", threshold = threshold)
+audit
+plot(audit)
+```
+
+## 4. Comparator-aware selection
+
+`method = "worst_group"` ranks features by their smallest separation from
+any comparator group, so shared features are not selected.
+
+```{r}
+aware <- fit_panel(train$expression, train$group, "cancer", max_features = 5)
+cal_aware <- calibrate_threshold(score_panel(aware, calibration$expression)[neg],
+                                 calibration$group[neg])
+audit_specificity(score_panel(aware, test$expression), test$group, "cancer",
+                  threshold = cal_aware)
+```
+
+`compare_panels()` repeats this comparison on identical cross-validation
+folds (optionally keeping samples of one patient or array together with
+`block`).
+
+```{r}
+compare_panels(train$expression, train$group, "cancer", max_features = 5,
+               folds = 5, seed = 1)
+```
+
+Whether comparator-aware selection helps on real data is an empirical
+question: it helps when some comparator group shares strong signal with the
+target, and it can lose sensitivity otherwise. Audit both.
+
+## 5. How many comparator samples are needed?
+
+A threshold can only be guaranteed if every comparator group is large enough.
+`plan_sample_size()` gives the minimum calibration size per group and the
+test size needed to show the false-positive rate is below the limit.
+
+```{r}
+plan_sample_size(max_fpr = 0.05, confidence = 0.95, n_groups = c(1))
+plan_sample_size(max_fpr = 0.05, confidence = 0.95, n_groups = 3)
+```
+
+A study with 29 benign samples, for instance, cannot calibrate a 5% limit at
+95% confidence, and observing zero false positives among 29 benign samples
+still leaves a Wilson upper bound of about 12%.
+
+## Assumptions
+
+* Calibration samples must not have been used to build or select the model,
+  and must resemble future samples of the same group (same population,
+  site, storage and assay).
+* Intervals are per group; the threshold guarantee is simultaneous over
+  groups (Bonferroni) and holds over repeated calibration draws, so an
+  observed test rate can still exceed the limit by chance.
+* Group differences confounded with site, batch or storage are not disease
+  differences. Check the design before interpreting any audit.

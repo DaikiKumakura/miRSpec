@@ -7,3 +7,5 @@ miRSpec_*.tar.gz
 /doc/
 /Meta/
 /analysis/outputs/
+/analysis/outputs_*.log
+/analysis/prototype/notes/MEMO.md

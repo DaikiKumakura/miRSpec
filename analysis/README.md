@@ -2,7 +2,7 @@
 
 Run from the repository root with the package source loaded via
 `pkgload::load_all()`. Raw GEO files go to `data/raw/` (not tracked); see
-[`docs/GEO.md`](../docs/GEO.md) for download commands. Outputs are written to
+[`GEO.md`](GEO.md) for download commands. Outputs are written to
 `analysis/outputs/` (not tracked).
 
 | Script | Purpose |

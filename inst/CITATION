@@ -1,0 +1,8 @@
+bibentry(
+    bibtype = "Manual",
+    title = "{miRSpec}: Comparator-Group Specificity Audits for Diagnostic Biomarker Panels",
+    author = person("Daiki", "Kumakura"),
+    year = "2026",
+    note = paste("R package version", meta$Version),
+    url = "https://github.com/DaikiKumakura/miRSpec"
+)

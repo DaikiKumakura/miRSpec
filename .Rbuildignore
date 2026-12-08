@@ -2,14 +2,11 @@
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^README\.Rmd$
-^MEMO\.md$
-^DESIGN\.md$
-^docs$
 ^analysis$
-^data/raw$
 ^data$
 ^\.github$
 ^CITATION\.cff$
 ^cran-comments\.md$
 ^_pkgdown\.yml$
 ^codemeta\.json$
+^docs$
