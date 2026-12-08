@@ -1,0 +1,3 @@
+method,n_features,worst_auc,threshold,comparison,sensitivity,worst_fpr
+pooled,2,0.51886875,22.02564557919259,>,0.01,0.01
+worst_group,2,0.949125,4.732341623243619,>,0.535,0.0175

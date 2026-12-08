@@ -1,0 +1,14 @@
+diagnosis,n
+Breast Cancer,115
+Colorectal Cancer,115
+Esophageal Cancer,88
+Gastric Cancer,115
+Hepatocellular Carcinoma,81
+Lung Cancer,115
+non-Cancer,2759
+Benign Ovarian Disease,29
+Borderline Ovarian Tumor,66
+Ovarian Cancer,320
+OV_others,13
+Pancreatic Cancer,115
+Sarcoma,115

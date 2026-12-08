@@ -1,0 +1,7 @@
+scenario,method,repeats,mean_sensitivity,mean_worst_auc,median_worst_fpr,observed_fpr_above_05,mean_paired_sensitivity_delta,min_paired_sensitivity_delta,max_paired_sensitivity_delta,mean_paired_worst_auc_delta
+shared_with_borderline,pooled,40,0.02125,0.50526953125,0.021249999999999998,1,0.5350625,0.375,0.655,0.43644140625
+shared_with_borderline,worst_group,40,0.5563125,0.9417109375,0.0225,0,0.5350625,0.375,0.655,0.43644140625
+homogeneous_negatives,pooled,40,0.981875,0.9982240625,0.021249999999999998,0,0.0,0.0,0.0,0.0
+homogeneous_negatives,worst_group,40,0.981875,0.9982240625,0.021249999999999998,0,0.0,0.0,0.0,0.0
+borderline_test_shift,pooled,40,0.02125,0.50526953125,0.021249999999999998,1,0.5350625,0.375,0.655,0.2802965625
+borderline_test_shift,worst_group,40,0.5563125,0.78556609375,0.16375,40,0.5350625,0.375,0.655,0.2802965625

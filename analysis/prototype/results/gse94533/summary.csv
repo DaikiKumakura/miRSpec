@@ -1,0 +1,5 @@
+cohort,method,n_mapped,n_both_auc_above_half
+1,pooled,10,0
+1,worst_group,10,0
+2,pooled,10,1
+2,worst_group,10,1

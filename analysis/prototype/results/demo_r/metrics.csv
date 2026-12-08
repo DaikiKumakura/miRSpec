@@ -1,0 +1,7 @@
+"method","disease","metric","n","positives","rate","lower","upper"
+"pooled","target","sensitivity",400,4,0.01,0.00389548379499099,0.0254265646526196
+"pooled","benign","fpr",400,0,0,8.67361737988404e-19,0.00951229433429651
+"pooled","borderline","fpr",400,4,0.01,0.00389548379499099,0.0254265646526196
+"worst_group","target","sensitivity",400,214,0.535,0.486020056782804,0.583314082613795
+"worst_group","benign","fpr",400,7,0.0175,0.0085022911070381,0.035677072925558
+"worst_group","borderline","fpr",400,7,0.0175,0.0085022911070381,0.035677072925558

@@ -1,0 +1,35 @@
+Package: miRSpec
+Type: Package
+Title: Comparator-Group Specificity Audits for Diagnostic Biomarker Panels
+Version: 0.1.0.9000
+Authors@R:
+    person("Daiki", "Kumakura", role = c("aut", "cre"),
+           email = "55353329+DaikiKumakura@users.noreply.github.com")
+Description: Audits diagnostic scores, such as circulating microRNA panels,
+    separately against every comparator group (benign disease, other cancers,
+    healthy controls) instead of a single pooled control group. Reports
+    per-group false-positive rates and areas under the receiver operating
+    characteristic curve with confidence intervals, chooses thresholds that
+    bound the false-positive rate in all comparator groups simultaneously
+    using the order-statistic rule of Tong, Feng and Li (2018)
+    <doi:10.1126/sciadv.aao1659>, plans the comparator sample sizes such
+    thresholds require, and compares pooled and comparator-aware panel
+    selection under identical cross-validation folds.
+License: MIT + file LICENSE
+URL: https://github.com/DaikiKumakura/miRSpec
+BugReports: https://github.com/DaikiKumakura/miRSpec/issues
+Depends:
+    R (>= 4.1.0)
+Imports:
+    graphics,
+    stats
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Language: en-US
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2

@@ -1,0 +1,16 @@
+fold,disease,n_train,n_test
+1,target,276,44
+1,benign,27,2
+1,borderline,59,7
+2,target,265,55
+2,benign,23,6
+2,borderline,52,14
+3,target,263,57
+3,benign,21,8
+3,borderline,52,14
+4,target,252,68
+4,benign,23,6
+4,borderline,54,12
+5,target,224,96
+5,benign,22,7
+5,borderline,47,19

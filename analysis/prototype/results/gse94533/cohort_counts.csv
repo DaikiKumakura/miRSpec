@@ -1,0 +1,10 @@
+cohort,group,n
+1,benign,16
+1,borderline,7
+1,excluded_histology,5
+1,target,31
+1,excluded_original_qc,1
+2,excluded_control,15
+2,borderline,15
+2,target,60
+2,benign,30

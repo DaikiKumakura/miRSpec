@@ -1,0 +1,5 @@
+method,disease,n_target,n_negative,auc
+pooled,benign,400,400,0.99965
+pooled,borderline,400,400,0.51886875
+worst_group,benign,400,400,0.949125
+worst_group,borderline,400,400,0.95105

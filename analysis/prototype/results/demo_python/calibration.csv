@@ -1,0 +1,5 @@
+method,disease,n,rank_descending,threshold,status
+pooled,benign,240,6,5.495827854554011,ok
+pooled,borderline,240,6,22.02564557919259,ok
+worst_group,benign,240,6,4.732341623243619,ok
+worst_group,borderline,240,6,3.831739497283355,ok
