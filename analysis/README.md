@@ -9,6 +9,7 @@ Run from the repository root with the package source loaded via
 | --- | --- |
 | `01_positive_control.R` | Pre-specified pipeline check on GSE106817: ovarian cancer vs non-cancer, array-blocked 5-fold CV x 2, pass if mean AUROC >= 0.97. |
 | `01b_positive_control_diagnosis.R` | Same folds; panel variants vs L1 logistic regression. |
+| `03_published_panels.R` | Usefulness check: per-group audit of three published panels ([results](RESULTS_published_panels.md)). |
 | `PROTOCOL_GSE112264.md` | Benchmark protocol fixed before the GSE112264 data were opened. |
 | `prototype/` | Earlier Python/R prototype, synthetic benchmark and first GEO analyses (kept for provenance). |
 

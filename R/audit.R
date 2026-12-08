@@ -38,7 +38,12 @@
 #'   bound does (the data cannot show the rate is acceptable);
 #'   `"auc_ci_includes_0.5"` when the AUROC interval includes chance;
 #'   `"too_few_to_calibrate"` when the group is smaller than the size needed
-#'   by [calibrate_threshold()]. Intervals are per group and not adjusted for
+#'   by [calibrate_threshold()] (shown only when `threshold` is not a
+#'   calibration object, i.e. when these data might be used to calibrate).
+#'   A group with zero false positives can still be flagged
+#'   `"fpr_upper_above_max"`: with few samples, zero errors does not show the
+#'   rate is below `max_fpr`. If `threshold` is a calibration that failed,
+#'   a warning is given and only rank-based metrics are reported. Intervals are per group and not adjusted for
 #'   multiplicity.
 #' @examples
 #' cohort <- simulate_cohort(seed = 42)
@@ -60,11 +65,17 @@ audit_specificity <- function(scores, group, target, comparators = NULL, thresho
     .probability(max_fpr, "max_fpr")
     .probability(confidence, "confidence")
     .probability(level, "level")
-    if (inherits(threshold, "miRSpec_threshold")) {
+    calibrated <- inherits(threshold, "miRSpec_threshold")
+    if (calibrated) {
         comparison <- threshold$comparison
+        by_group <- threshold$by_group
         threshold <- threshold$threshold
         if (is.na(threshold)) {
-            stop("the supplied calibration did not produce a threshold", call. = FALSE)
+            small <- by_group$group[by_group$status != "ok"]
+            warning("calibration did not produce a threshold (too few samples in: ",
+                    paste(small, collapse = ", "), "); reporting rank-based metrics only. ",
+                    "See ?calibrate_threshold for options.", call. = FALSE)
+            threshold <- NULL
         }
     }
     if (!is.null(threshold)) {
@@ -101,7 +112,7 @@ audit_specificity <- function(scores, group, target, comparators = NULL, thresho
             if (!is.na(auc[["lower"]]) && auc[["lower"]] <= 0.5 && auc[["upper"]] >= 0.5) {
                 flags <- c(flags, "auc_ci_includes_0.5")
             }
-            if (n < n_required) flags <- c(flags, "too_few_to_calibrate")
+            if (!calibrated && n < n_required) flags <- c(flags, "too_few_to_calibrate")
         }
         data.frame(group = label, role = if (is_target) "target" else "comparator", n = n,
                    auc = auc[["auc"]], auc_lower = auc[["lower"]], auc_upper = auc[["upper"]],

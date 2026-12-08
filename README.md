@@ -42,7 +42,7 @@ audit_specificity(scores, group, target = "cancer")
 
 # 2. Threshold bounding FPR <= 5% in every comparator group (95% confidence),
 #    from an independent calibration set
-thr <- calibrate_threshold(cal_scores, cal_group, max_fpr = 0.05)
+thr <- calibrate_threshold(cal_scores, cal_group, target = "cancer", max_fpr = 0.05)
 
 # 3. Per-group sensitivity / FPR with Wilson CIs at that threshold
 audit_specificity(scores, group, target = "cancer", threshold = thr)
@@ -66,8 +66,10 @@ Against healthy people and other cancers the panel looks perfect; the benign
 group forces the threshold so high that sensitivity collapses.
 
 Before collecting samples, `plan_sample_size()` gives the comparator sizes a
-threshold guarantee needs (59 per group for one group at FPR 5% / 95%
-confidence, 104 per group for ten groups).
+threshold guarantee needs (at FPR 5% / 95% confidence: 59 per group for one
+group, 72 for two, 86 for four, 104 for ten). If a group is too small,
+`calibrate_threshold()` returns `NA` and names it, and the audit falls back
+to rank-based metrics with a warning.
 
 ## Functions
 
@@ -97,6 +99,13 @@ The `analysis/` folder (not part of the package) reproduces the evaluations:
   pre-specified primary comparison was not estimable because 50-sample
   comparator groups are too small to calibrate an 11-group FPR guarantee.
   [Full results](analysis/RESULTS_GSE112264.md).
+- **Published panels** (ten lines each): the 2-miRNA prostate panel (Urabe
+  2019) separates negative biopsies (AUROC 0.98) but not several other
+  cancers (0.49–0.55); the 10-miRNA ovarian panel (Yokoi 2018) separates
+  non-cancer (0.995) but not esophageal cancer (0.49) or borderline tumors
+  (0.62); the 7-miRNA bladder panel (Usuba 2019) is close to specific
+  (weakest: biliary tract 0.83). Marker sets refitted, one split.
+  [Details](analysis/RESULTS_published_panels.md).
 
 ## Assumptions and limits
 

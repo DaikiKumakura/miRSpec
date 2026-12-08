@@ -40,7 +40,8 @@ test_that("audit accepts calibration objects and validates inputs", {
     expect_error(audit_specificity(scores, group, "t", comparators = "a"), "neither")
     expect_error(audit_specificity(scores[-1], group, "t"), "per sample")
     bad <- calibrate_threshold(1:3, rep("a", 3))
-    expect_error(audit_specificity(scores, group, "t", threshold = bad), "did not produce")
+    expect_warning(a <- audit_specificity(scores, group, "t", threshold = bad), "did not produce")
+    expect_true(all(is.na(a$table$rate)))
 })
 
 test_that("plot method runs", {

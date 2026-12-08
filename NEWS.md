@@ -1,3 +1,17 @@
+# miRSpec 0.1.1
+
+Usability fixes found by a first-time-user test:
+
+* `calibrate_threshold()` gains `target`: a full calibration set can be passed
+  and target samples are dropped (previously they were silently treated as a
+  comparator group). The help page lists options when no threshold is
+  feasible.
+* `audit_specificity()` with a failed calibration now warns and reports
+  rank-based metrics instead of stopping.
+* The `too_few_to_calibrate` flag is no longer shown when the audit uses a
+  calibration object.
+* Wilson intervals return exactly 0 / 1 at the boundaries.
+
 # miRSpec 0.1.0
 
 * First release.

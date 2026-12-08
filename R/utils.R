@@ -89,7 +89,9 @@
     denominator <- 1 + z^2 / n
     center <- (rate + z^2 / (2 * n)) / denominator
     width <- z * sqrt(rate * (1 - rate) / n + z^2 / (4 * n^2)) / denominator
-    c(rate = rate, lower = max(0, center - width), upper = min(1, center + width))
+    lower <- if (positives == 0) 0 else max(0, center - width)
+    upper <- if (positives == n) 1 else min(1, center + width)
+    c(rate = rate, lower = lower, upper = upper)
 }
 
 # Mann-Whitney AUROC with the DeLong variance and a logit-scale interval.

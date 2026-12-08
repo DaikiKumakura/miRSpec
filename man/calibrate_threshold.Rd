@@ -7,9 +7,10 @@
 calibrate_threshold(
   scores,
   group,
-  comparators = unique(group),
+  comparators = NULL,
   max_fpr = 0.05,
-  confidence = 0.95
+  confidence = 0.95,
+  target = NULL
 )
 }
 \arguments{
@@ -17,14 +18,18 @@ calibrate_threshold(
 target-like.}
 
 \item{group}{Group label of each calibration sample. Every sample must
-belong to one of \code{comparators}.}
+belong to one of \code{comparators} (after removing \code{target}).}
 
 \item{comparators}{Comparator groups that must all be controlled.
-Defaults to the observed groups.}
+Defaults to the observed groups other than \code{target}.}
 
 \item{max_fpr}{Largest acceptable false-positive rate per group.}
 
 \item{confidence}{Probability that the bound holds for all groups.}
+
+\item{target}{Optional target label. Samples of this group are dropped
+before calibration, so a full calibration set can be passed. Without
+it, every group in \code{group} is treated as a comparator.}
 }
 \value{
 An object of class \code{miRSpec_threshold}: a list with \code{threshold}
@@ -51,6 +56,11 @@ threshold is the largest candidate. The guarantee assumes calibration
 and future comparator samples are independent and identically
 distributed within each group, and that the model was fixed without
 using the calibration samples. No independence between groups is needed.
+
+When \code{threshold} is \code{NA}, options are: collect more samples in the
+groups marked \code{insufficient_samples} (see \code{\link[=plan_sample_size]{plan_sample_size()}}); relax
+\code{max_fpr} or \code{confidence}; or merge comparator groups that share a
+clinical decision (the bound then holds for the merged group only).
 }
 \examples{
 set.seed(1)

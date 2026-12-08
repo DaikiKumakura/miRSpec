@@ -10,9 +10,12 @@
 #' @param scores Numeric scores from a fixed model; higher means more
 #'   target-like.
 #' @param group Group label of each calibration sample. Every sample must
-#'   belong to one of `comparators`.
+#'   belong to one of `comparators` (after removing `target`).
 #' @param comparators Comparator groups that must all be controlled.
-#'   Defaults to the observed groups.
+#'   Defaults to the observed groups other than `target`.
+#' @param target Optional target label. Samples of this group are dropped
+#'   before calibration, so a full calibration set can be passed. Without
+#'   it, every group in `group` is treated as a comparator.
 #' @param max_fpr Largest acceptable false-positive rate per group.
 #' @param confidence Probability that the bound holds for all groups.
 #' @return An object of class `miRSpec_threshold`: a list with `threshold`
@@ -29,6 +32,11 @@
 #'   and future comparator samples are independent and identically
 #'   distributed within each group, and that the model was fixed without
 #'   using the calibration samples. No independence between groups is needed.
+#'
+#'   When `threshold` is `NA`, options are: collect more samples in the
+#'   groups marked `insufficient_samples` (see [plan_sample_size()]); relax
+#'   `max_fpr` or `confidence`; or merge comparator groups that share a
+#'   clinical decision (the bound then holds for the merged group only).
 #' @references Tong X, Feng Y, Li JJ (2018). Neyman-Pearson classification
 #'   algorithms and NP receiver operating characteristics. *Science
 #'   Advances* 4(2):eaao1659. \doi{10.1126/sciadv.aao1659}
@@ -40,9 +48,16 @@
 #' group <- rep(c("benign", "other_cancer"), each = 80)
 #' calibrate_threshold(scores, group, max_fpr = 0.05)
 #' @export
-calibrate_threshold <- function(scores, group, comparators = unique(group), max_fpr = 0.05,
-                                confidence = 0.95) {
+calibrate_threshold <- function(scores, group, comparators = NULL, max_fpr = 0.05,
+                                confidence = 0.95, target = NULL) {
     group <- .as_labels(group)
+    .validate_scores(scores, length(group))
+    if (!is.null(target)) {
+        keep <- group != target
+        scores <- scores[keep]
+        group <- group[keep]
+    }
+    if (is.null(comparators)) comparators <- unique(group)
     comparators <- .as_labels(comparators)
     .validate_labels(comparators, "comparators")
     if (anyDuplicated(comparators)) stop("comparators must be unique", call. = FALSE)

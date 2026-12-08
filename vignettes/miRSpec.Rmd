@@ -57,9 +57,9 @@ threshold so that, with 95% confidence, the false-positive rate is at most 5%
 in **each** group at once.
 
 ```{r}
-neg <- calibration$group != "cancer"
-cal_scores <- score_panel(pooled, calibration$expression)[neg]
-threshold <- calibrate_threshold(cal_scores, calibration$group[neg], max_fpr = 0.05)
+cal_scores <- score_panel(pooled, calibration$expression)
+threshold <- calibrate_threshold(cal_scores, calibration$group, target = "cancer",
+                                 max_fpr = 0.05)
 threshold
 ```
 
@@ -80,8 +80,8 @@ any comparator group, so shared features are not selected.
 
 ```{r}
 aware <- fit_panel(train$expression, train$group, "cancer", max_features = 5)
-cal_aware <- calibrate_threshold(score_panel(aware, calibration$expression)[neg],
-                                 calibration$group[neg])
+cal_aware <- calibrate_threshold(score_panel(aware, calibration$expression),
+                                 calibration$group, target = "cancer")
 audit_specificity(score_panel(aware, test$expression), test$group, "cancer",
                   threshold = cal_aware)
 ```

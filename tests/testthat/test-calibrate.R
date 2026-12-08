@@ -40,3 +40,12 @@ test_that("calibrated thresholds control the FPR in repeated sampling", {
     })
     expect_lte(mean(exceed), 0.1 + 3 * sqrt(0.1 * 0.9 / 400))
 })
+
+test_that("target samples are dropped when target is given", {
+    set.seed(3)
+    s <- c(rnorm(100), rnorm(100, 3))
+    g <- rep(c("benign", "cancer"), each = 100)
+    thr <- calibrate_threshold(s, g, target = "cancer")
+    expect_identical(thr$by_group$group, "benign")
+    expect_identical(thr$threshold, calibrate_threshold(s[1:100], g[1:100])$threshold)
+})
